@@ -77,8 +77,8 @@
     ".ht-fab[data-state='bad'] .ht-dot{background:#ef7c8a;box-shadow:0 0 0 3px rgba(239,124,138,.18)}",
     ".ht-fab[data-state='check'] .ht-dot{background:#f0c46a;box-shadow:0 0 0 3px rgba(240,196,106,.18);animation:ht-pulse 1.1s infinite}",
     "@keyframes ht-pulse{0%,100%{opacity:1}50%{opacity:.35}}",
-    ".ht-panel{position:fixed;right:22px;bottom:88px;z-index:2147483001;width:min(420px,calc(100vw - 32px));",
-    "max-height:min(76vh,680px);display:none;flex-direction:column;border-radius:18px;overflow:hidden;",
+    ".ht-panel{position:fixed;right:22px;bottom:88px;z-index:2147483001;width:min(460px,calc(100vw - 32px));",
+    "max-height:min(88vh,780px);display:none;flex-direction:column;border-radius:18px;overflow:hidden;",
     "background:#0e1020;border:1px solid rgba(236,234,247,.14);box-shadow:0 24px 64px rgba(0,0,0,.55);",
     "color:#eceaf7;font:14px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}",
     ".ht-panel.ht-open{display:flex}",
@@ -471,7 +471,10 @@
           return '<span' + (x.cls ? ' class="' + x.cls + '"' : "") + ">" + esc(x.t) + "</span>";
         }).join("");
         bubble.appendChild(m);
-        logEl.scrollTop = logEl.scrollHeight;
+        // 长答案打完别把开头滚走：锚到上一行（用户的问题），"我问了什么 → 答了什么"连在一起读
+        var anchor = bubble.previousElementSibling || bubble;
+        try { anchor.scrollIntoView({ block: "start" }); } catch (e) {}
+        logEl.scrollTop = Math.max(0, logEl.scrollTop - 14);
       } else {
         addMsg("ai", j.answer, meta);
       }
